@@ -76,7 +76,10 @@ defmodule AshSqlTest do
     end
 
     test "rejects duplicate options" do
-      context = %{data_layer: %{repo_opts: [telemetry_event: nil, telemetry_event: [:custom]]}}
+      opts = [telemetry_event: nil, telemetry_event: [:custom]]
+      context = %{data_layer: %{repo_opts: opts}}
+
+      assert Keyword.validate(opts, [:telemetry_event]) == {:error, [:telemetry_event]}
 
       assert_raise ArgumentError,
                    "duplicate option :telemetry_event in context.data_layer.repo_opts",

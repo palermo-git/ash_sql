@@ -251,7 +251,7 @@ defmodule AshSql.Aggregate.Lateral.Query do
           result || %{},
           repo.one(
             query,
-            repo_opts(repo, implementation, resource, original_query)
+            repo_opts(repo, query.__ash_bindings__.sql_behaviour, resource, original_query)
           )
         )
     end)
