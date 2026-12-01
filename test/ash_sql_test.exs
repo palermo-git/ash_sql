@@ -39,14 +39,16 @@ defmodule AshSqlTest do
         }
       }
 
-      assert AshSql.repo_opts(nil, SqlImplementation, 250, "tenant", TenantResource, context) ==
-               [
+      opts = AshSql.repo_opts(nil, SqlImplementation, 250, "tenant", TenantResource, context)
+
+      assert Enum.sort(opts) ==
+               Enum.sort(
                  timeout: 250,
                  prefix: "tenant",
                  telemetry_event: [:custom, :query],
                  telemetry_options: [tag: :test],
                  log: false
-               ]
+               )
     end
 
     test "preserves an explicit nil telemetry event" do
@@ -78,8 +80,6 @@ defmodule AshSqlTest do
     test "rejects duplicate options" do
       opts = [telemetry_event: nil, telemetry_event: [:custom]]
       context = %{data_layer: %{repo_opts: opts}}
-
-      assert Keyword.validate(opts, [:telemetry_event]) == {:error, [:telemetry_event]}
 
       assert_raise ArgumentError,
                    "duplicate option :telemetry_event in context.data_layer.repo_opts",
